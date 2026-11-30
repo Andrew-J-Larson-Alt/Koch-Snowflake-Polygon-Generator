@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Snowflake Polygon Generator</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
+    <script src="https://momentjs.com/downloads/moment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/codebox/moment-precise-range/moment-precise-range.js"></script>
+  </head>
+  <body class="dark">
+    <canvas id="shape-output" width="600" height="600"></canvas>
+    <div id="options" class="group">
+      <p id="optionsTitle" class="title">Options</p>
+      <p id="pShapeSides">Initial Sides: 
+        <input type="number" id="shapeSides" min="3" value="3"></input>
+      </p>
+      <p id="pIterations">Iterations: 
+        <input type="number" id="iterations" min="0" value="5"></input>
+      </p>
+      <p id="pPercentSize">
+        <div id="sizeLabel" class="label">Size: </div>
+        <input type="range" min="10" max="100" value="100" id="percentSize"></input>
+        <output id="percentBubble" style="display:none"></output>
+      </p>
+      <p id="pRenderFaster" title="Rounds points to integers making it less accurate">Render Faster: 
+        <input type="checkbox" id="renderFaster"></input>
+      </p>
+      <p id="pShapeStyle">Style: 
+        <select id="shapeStyle">
+          <option value="solid">Solid</option>
+          <option value="outline" selected>Outline</option>
+        </select>
+      </p>
+      <div id="lineOptions">
+        <p id="pLineThickness">Line Thickness: 
+          <select id="lineThickness">
+            <option value="1">1</option>
+            <!-- 2 = default since 1 thins out when sides get smaller -->
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </p>
+        <p id="pColorfulSegments" title="This may take longer to render">Colorful Segments: 
+          <input type="checkbox" id="colorfulSegments"></input>
+        </p>
+      </div>
+      <p id="pColor">Color: 
+        <input type="color" id="color" value="#FFFFFF">
+      </p>
+    </div>
+    <div id="vertices" class="group">
+      <p id="verticesTitle" class="title">Vertices</p>
+      <p id="progressVertices">Progress: 
+        <span id="pVertices" class="label">N/A</span>
+      </p>
+      <p id="totalVertices">Total: 
+        <span id="tVertices" class="label">N/A</span>
+      </p>
+    </div>
+    <button id="themer" title="Toggle dark/light mode"></button>
+    <script src="script.js"></script>
+  </body>
+</html>
